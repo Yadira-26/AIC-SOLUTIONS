@@ -1,0 +1,241 @@
+/* ------------------- General ------------------- */
+#root {
+  padding-top: 100px; /* 80px del navbar + 20px extra */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+/* ------------------- Navbar ------------------- */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: #fcffff; /* fondo blanco */
+  z-index: 1000;
+  transition: background 0.3s ease;
+}
+
+nav {
+  margin-left: auto;
+  padding-right: 5rem;  
+}
+
+.navbar-container {
+  width: 100%;
+  padding: 0 1.5rem;
+  height: 120px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.nav-links a {
+  color: #005187;           /* azul oscuro */
+  text-decoration: none;
+  font-weight: 900;
+  font-size: 1.4rem;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+/* Animación de subrayado */
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 3px;
+  background: #84b6f4;       /* celeste */
+  transition: width 0.3s ease;
+  border-radius: 2px;
+}
+
+.nav-links a:hover {
+  color: #4d82bc;             /* azul más claro al hover */
+}
+
+.nav-links a:hover::after {
+  width: 100%;                /* subrayado animado */
+}
+
+/* Dropdown */
+.dropdown-title {
+  color: #005187;
+  font-weight: 900;
+  font-size: 1.4rem;
+  transition: color 0.3s ease;
+}
+
+.dropdown-title:hover {
+  color: #4d82bc;
+}
+
+/* Dropdown Menu links */
+.dropdown-menu a {
+  color: #005187;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.dropdown-menu a:hover {
+  background: #c4dafa;
+  color: #005187;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  margin-right: auto; 
+}
+
+.logo img {
+  height: 60px;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.logo img:hover {
+  transform: scale(1.05);
+}
+
+/* ------------------- Secciones ------------------- */
+.section {
+  padding: 100px 2rem;
+  min-height: 100vh;
+}
+
+.page {
+  padding-top: 100px;
+}
+
+/* ------------------- Home Grid ------------------- */
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 5rem; 
+  max-width: 1200px; 
+  margin: 60px auto 2rem; 
+  row-gap: 2rem;
+  padding: 0rem;
+  justify-items: center; 
+}
+
+/* ------------------- Home Section ------------------- */
+.home-section {
+  width: 100%; 
+  max-width: 350px; 
+  padding: 2.5rem 2rem;
+  background: #fcffff;   /* contenedor celeste suave */
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column; 
+  align-items: center;
+  gap: 1.5rem;
+  color: #005187;       /* texto azul oscuro */
+  text-align: center; 
+}
+
+.home-section .home-content {
+  flex: none; 
+}
+
+.home-section h2 {
+  font-size: 1.8rem;
+  margin-bottom: 0.8rem;
+  font-weight: 700;
+}
+
+.home-section p {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+
+.home-section .home-button {
+  display: inline-block;
+  padding: 0.7rem 1.5rem;
+  background-color: #005187; /* azul claro */
+  color: #fcffff;             /* texto blanco */
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.home-section .home-button:hover {
+  background-color:  #4d82bc;  /* azul más fuerte al hover */
+  color: #fcffff;
+}
+
+/* IMÁGENES UNIFORMES */
+.home-section img {
+  width: 100%;           
+  height: 200px;         
+  border-radius: 10px;
+  object-fit: cover;     
+}
+
+/* Responsivo */
+@media (max-width: 992px) {
+  .home-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .home-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-section img {
+    width: 100%;
+    height: 200px;       
+    object-fit: cover;
+  }
+}
+
+/* ------------------- Fondo Home ------------------- */
+.home-background {
+  position: relative;
+  background-image: url('assets/fondo.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding-top: 100px;
+  padding-bottom: 100px;
+}
+
+.home-background::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.3); /* más transparente, menos oscuro */
+  z-index: 0;
+}
+
+.home-background .home-grid {
+  position: relative;
+  z-index: 1;
+}
