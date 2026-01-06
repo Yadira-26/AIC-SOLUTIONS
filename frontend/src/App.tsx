@@ -13,6 +13,13 @@ import Web from "./pages/services/Web";
 import Mobile from "./pages/services/Mobile";
 import Consulting from "./pages/services/Consulting";
 
+import MasInfo1 from "./pages/MasInfo1";
+import MasInfo2 from "./pages/MasInfo2";
+import MasInfo3 from "./pages/MasInfo3";
+import MasInfo4 from "./pages/MasInfo4";
+import MasInfo5 from "./pages/MasInfo5";
+import MasInfo6 from "./pages/MasInfo6";
+
 function App() {
   return (
     <>
@@ -31,6 +38,14 @@ function App() {
         <Route path="/proyectos" element={<Projects />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/contacto" element={<Contact />} />
+
+        <Route path="/mas-info-1" element={<MasInfo1 />} />
+        <Route path="/mas-info-2" element={<MasInfo2 />} />
+        <Route path="/mas-info-3" element={<MasInfo3 />} />
+        <Route path="/mas-info-4" element={<MasInfo4 />} />
+        <Route path="/mas-info-5" element={<MasInfo5 />} />
+        <Route path="/mas-info-6" element={<MasInfo6 />} />
+
       </Routes>
     </>
   );

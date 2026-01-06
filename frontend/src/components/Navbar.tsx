@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
-import logo from "../assets/logo.png"; // 👈 IMPORTAR LOGO
+import logo from "../assets/logo.png";
 
 const Navbar = () => {
   const [openServices, setOpenServices] = useState(false);
@@ -19,18 +19,18 @@ const Navbar = () => {
             <li><Link to="/">Inicio</Link></li>
             <li><Link to="/nosotros">Sobre Nosotros</Link></li>
 
-            {/* DROPDOWN */}
-            <li
-              className="dropdown"
-              onMouseEnter={() => setOpenServices(true)}
-              onMouseLeave={() => setOpenServices(false)}
-            >
-              <span className="dropdown-title">
+            {/* DROPDOWN solo se abre al hacer clic */}
+            <li className="dropdown">
+              <span 
+                className="dropdown-title" 
+                onClick={() => setOpenServices(!openServices)}
+                style={{cursor: 'pointer'}}
+              >
                 Servicios <span className="arrow">▼</span>
               </span>
 
               {openServices && (
-                <ul className="dropdown-menu">
+                <ul className="dropdown-menu active">
                   <li><Link to="/servicios/web">Desarrollo Web</Link></li>
                   <li><Link to="/servicios/movil">Apps Móviles</Link></li>
                   <li><Link to="/servicios/consultoria">Consultoría</Link></li>
